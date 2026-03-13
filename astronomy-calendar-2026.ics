@@ -1,0 +1,433 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Astronomy & Space Calendar//EN
+X-WR-CALNAME:🔭 Astronomy & Space Events
+X-WR-CALDESC:Major astronomical events for 2026 including eclipses, meteor showers, moon phases, planet oppositions, solstices, and equinoxes. Inspired by the NYT Astronomy and Space Calendar.
+X-WR-TIMEZONE:UTC
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+
+BEGIN:VEVENT
+UID:astro-2026-0103-fullmoon@astronomy-calendar
+DTSTART;VALUE=DATE:20260103
+DTEND;VALUE=DATE:20260104
+SUMMARY:🌕 Full Wolf Moon (Supermoon)
+DESCRIPTION:The first full moon of 2026 — and the first of three supermoons this year. Known as the Wolf Moon by early Native American tribes. The Moon will be near its closest approach to Earth and may appear slightly larger and brighter than usual. Peak: 10:04 UTC.
+CATEGORIES:Moon Phase
+END:VEVENT
+
+BEGIN:VEVENT
+UID:astro-2026-0103-quadrantids@astronomy-calendar
+DTSTART;VALUE=DATE:20260103
+DTEND;VALUE=DATE:20260105
+SUMMARY:☄️ Quadrantids Meteor Shower Peak
+DESCRIPTION:One of the better annual meteor showers, capable of up to 40 meteors per hour at its peak. Produced by dust from extinct comet 2003 EH1. Peaks the night of Jan 3 into morning of Jan 4. Note: the full moon this year will wash out fainter meteors — best viewing after midnight from a dark location. Meteors radiate from Boötes.
+CATEGORIES:Meteor Shower
+END:VEVENT
+
+BEGIN:VEVENT
+UID:astro-2026-0110-jupiter-opposition@astronomy-calendar
+DTSTART;VALUE=DATE:20260110
+DTEND;VALUE=DATE:20260111
+SUMMARY:🪐 Jupiter at Opposition
+DESCRIPTION:Jupiter reaches its closest approach to Earth and is fully illuminated by the Sun. Brightest and best viewing of the year — visible all night. A medium telescope will reveal cloud bands; binoculars can show the four Galilean moons as bright dots flanking the planet.
+CATEGORIES:Planet Event
+END:VEVENT
+
+BEGIN:VEVENT
+UID:astro-2026-0118-newmoon@astronomy-calendar
+DTSTART;VALUE=DATE:20260118
+DTEND;VALUE=DATE:20260119
+SUMMARY:🌑 New Moon
+DESCRIPTION:The Moon is positioned between Earth and the Sun and is not visible. The best time of the month to observe faint objects like galaxies and star clusters. Peak: 19:53 UTC.
+CATEGORIES:Moon Phase
+END:VEVENT
+
+BEGIN:VEVENT
+UID:astro-2026-0201-fullmoon@astronomy-calendar
+DTSTART;VALUE=DATE:20260201
+DTEND;VALUE=DATE:20260202
+SUMMARY:🌕 Full Snow Moon
+DESCRIPTION:February's full moon is known as the Snow Moon — named for the heavy snowfalls typical of this time of year. Also called the Hunger Moon. Peak: 20:11 UTC.
+CATEGORIES:Moon Phase
+END:VEVENT
+
+BEGIN:VEVENT
+UID:astro-2026-0217-newmoon@astronomy-calendar
+DTSTART;VALUE=DATE:20260217
+DTEND;VALUE=DATE:20260218
+SUMMARY:🌑 New Moon
+DESCRIPTION:The Moon is not visible in the night sky. Best time to observe deep-sky objects. Peak: 12:05 UTC.
+CATEGORIES:Moon Phase
+END:VEVENT
+
+BEGIN:VEVENT
+UID:astro-2026-0217-annular-eclipse@astronomy-calendar
+DTSTART;VALUE=DATE:20260217
+DTEND;VALUE=DATE:20260218
+SUMMARY:🌒 Annular Solar Eclipse
+DESCRIPTION:An annular solar eclipse occurs when the Moon is too far from Earth to fully cover the Sun, creating a dramatic "ring of fire" effect. This eclipse is visible from Antarctica and the southern Indian Ocean. Not visible from North America. See NASA maps for details: eclipse.gsfc.nasa.gov
+CATEGORIES:Eclipse
+END:VEVENT
+
+BEGIN:VEVENT
+UID:astro-2026-0219-mercury-elongation@astronomy-calendar
+DTSTART;VALUE=DATE:20260219
+DTEND;VALUE=DATE:20260220
+SUMMARY:☿ Mercury at Greatest Eastern Elongation
+DESCRIPTION:Mercury reaches its greatest eastern elongation of 18.1° from the Sun — the best evening viewing opportunity of the year. Look for it low in the western sky just after sunset.
+CATEGORIES:Planet Event
+END:VEVENT
+
+BEGIN:VEVENT
+UID:astro-2026-0303-fullmoon@astronomy-calendar
+DTSTART;VALUE=DATE:20260303
+DTEND;VALUE=DATE:20260304
+SUMMARY:🌕 Full Worm Moon
+DESCRIPTION:March's full moon — also called the Crow Moon, Crust Moon, or Sap Moon — signals the start of thawing ground and returning earthworms. Peak: 11:39 UTC.
+CATEGORIES:Moon Phase
+END:VEVENT
+
+BEGIN:VEVENT
+UID:astro-2026-0303-lunar-eclipse@astronomy-calendar
+DTSTART;VALUE=DATE:20260303
+DTEND;VALUE=DATE:20260304
+SUMMARY:🌑 Total Lunar Eclipse (Blood Moon)
+DESCRIPTION:A total lunar eclipse — the Moon passes fully through Earth's shadow and takes on a deep red or copper "blood moon" color. Visible across eastern Asia, Australia, the Pacific Ocean, and much of North America. Set your alarm: this is one of the most stunning sky events of 2026.
+CATEGORIES:Eclipse
+END:VEVENT
+
+BEGIN:VEVENT
+UID:astro-2026-0319-newmoon@astronomy-calendar
+DTSTART;VALUE=DATE:20260319
+DTEND;VALUE=DATE:20260320
+SUMMARY:🌑 New Moon
+DESCRIPTION:The Moon is not visible. Best conditions for deep-sky viewing. Peak: 01:26 UTC.
+CATEGORIES:Moon Phase
+END:VEVENT
+
+BEGIN:VEVENT
+UID:astro-2026-0320-equinox@astronomy-calendar
+DTSTART;VALUE=DATE:20260320
+DTEND;VALUE=DATE:20260321
+SUMMARY:🌸 Spring Equinox (First Day of Spring)
+DESCRIPTION:The March equinox occurs at 14:45 UTC. The Sun shines directly over the equator and day and night are nearly equal length worldwide. First day of spring in the Northern Hemisphere, first day of autumn in the Southern Hemisphere.
+CATEGORIES:Seasonal Event
+END:VEVENT
+
+BEGIN:VEVENT
+UID:astro-2026-0402-fullmoon@astronomy-calendar
+DTSTART;VALUE=DATE:20260402
+DTEND;VALUE=DATE:20260403
+SUMMARY:🌕 Full Pink Moon
+DESCRIPTION:April's full moon is named for the wild ground phlox — one of the first spring flowers. Also known as the Sprouting Grass Moon, Growing Moon, and Egg Moon. Peak: 02:13 UTC.
+CATEGORIES:Moon Phase
+END:VEVENT
+
+BEGIN:VEVENT
+UID:astro-2026-0403-mercury-western@astronomy-calendar
+DTSTART;VALUE=DATE:20260403
+DTEND;VALUE=DATE:20260404
+SUMMARY:☿ Mercury at Greatest Western Elongation
+DESCRIPTION:Mercury is at its greatest western elongation of 27.8° from the Sun — the best morning viewing opportunity. Look for it low in the eastern sky just before sunrise.
+CATEGORIES:Planet Event
+END:VEVENT
+
+BEGIN:VEVENT
+UID:astro-2026-0417-newmoon@astronomy-calendar
+DTSTART;VALUE=DATE:20260417
+DTEND;VALUE=DATE:20260418
+SUMMARY:🌑 New Moon
+DESCRIPTION:The Moon is not visible. Best time of month for deep-sky observation. Peak: 11:54 UTC.
+CATEGORIES:Moon Phase
+END:VEVENT
+
+BEGIN:VEVENT
+UID:astro-2026-0422-lyrids@astronomy-calendar
+DTSTART;VALUE=DATE:20260422
+DTEND;VALUE=DATE:20260424
+SUMMARY:☄️ Lyrids Meteor Shower Peak
+DESCRIPTION:The Lyrids produce around 20 meteors per hour at peak. Caused by debris from comet C/1861 G1 Thatcher. Peaks the night of April 22 into morning of April 23. The first-quarter moon will set shortly after midnight, leaving dark skies for good viewing. Meteors radiate from Lyra.
+CATEGORIES:Meteor Shower
+END:VEVENT
+
+BEGIN:VEVENT
+UID:astro-2026-0501-fullmoon@astronomy-calendar
+DTSTART;VALUE=DATE:20260501
+DTEND;VALUE=DATE:20260502
+SUMMARY:🌕 Full Flower Moon
+DESCRIPTION:May's full moon marks the time of spring flowers and is also known as the Corn Planting Moon and Milk Moon. Peak: 17:24 UTC.
+CATEGORIES:Moon Phase
+END:VEVENT
+
+BEGIN:VEVENT
+UID:astro-2026-0506-eta-aquarids@astronomy-calendar
+DTSTART;VALUE=DATE:20260506
+DTEND;VALUE=DATE:20260508
+SUMMARY:☄️ Eta Aquarids Meteor Shower Peak
+DESCRIPTION:One of the better showers of the year — up to 60 meteors per hour at peak, produced by Halley's Comet debris. Northern Hemisphere viewers typically see 30/hr. Peaks the night of May 6 into morning of May 7. The waning gibbous moon will interfere somewhat; best viewing after midnight from a dark spot. Meteors radiate from Aquarius.
+CATEGORIES:Meteor Shower
+END:VEVENT
+
+BEGIN:VEVENT
+UID:astro-2026-0516-newmoon@astronomy-calendar
+DTSTART;VALUE=DATE:20260516
+DTEND;VALUE=DATE:20260517
+SUMMARY:🌑 New Moon
+DESCRIPTION:The Moon is not visible. Peak: 20:03 UTC.
+CATEGORIES:Moon Phase
+END:VEVENT
+
+BEGIN:VEVENT
+UID:astro-2026-0531-bluemoon@astronomy-calendar
+DTSTART;VALUE=DATE:20260531
+DTEND;VALUE=DATE:20260601
+SUMMARY:🌕 Full Flower Moon – Blue Moon
+DESCRIPTION:May's second full moon, making it a "Blue Moon" — a rare calendar event that occurs roughly once every 2-3 years, giving rise to the phrase "once in a blue moon." Peak: 08:46 UTC.
+CATEGORIES:Moon Phase
+END:VEVENT
+
+BEGIN:VEVENT
+UID:astro-2026-0615-newmoon@astronomy-calendar
+DTSTART;VALUE=DATE:20260615
+DTEND;VALUE=DATE:20260616
+SUMMARY:🌑 New Moon
+DESCRIPTION:The Moon is not visible. Best conditions for deep-sky viewing. Peak: 02:56 UTC.
+CATEGORIES:Moon Phase
+END:VEVENT
+
+BEGIN:VEVENT
+UID:astro-2026-0615-mercury-eastern@astronomy-calendar
+DTSTART;VALUE=DATE:20260615
+DTEND;VALUE=DATE:20260616
+SUMMARY:☿ Mercury at Greatest Eastern Elongation
+DESCRIPTION:Mercury at greatest eastern elongation of 24.5° from the Sun. Look for it low in the western sky just after sunset — one of the better evening appearances of Mercury for 2026.
+CATEGORIES:Planet Event
+END:VEVENT
+
+BEGIN:VEVENT
+UID:astro-2026-0621-solstice@astronomy-calendar
+DTSTART;VALUE=DATE:20260621
+DTEND;VALUE=DATE:20260622
+SUMMARY:☀️ Summer Solstice (Longest Day)
+DESCRIPTION:The June solstice occurs at 08:25 UTC. The North Pole is tilted maximally toward the Sun, which reaches its northernmost point in the sky directly over the Tropic of Cancer. The longest day and shortest night of the year in the Northern Hemisphere — the official first day of summer.
+CATEGORIES:Seasonal Event
+END:VEVENT
+
+BEGIN:VEVENT
+UID:astro-2026-0629-fullmoon@astronomy-calendar
+DTSTART;VALUE=DATE:20260629
+DTEND;VALUE=DATE:20260630
+SUMMARY:🌕 Full Strawberry Moon
+DESCRIPTION:June's full moon signals the peak of the strawberry harvest season for many Native American tribes. Also known as the Rose Moon and Honey Moon. Peak: 23:58 UTC.
+CATEGORIES:Moon Phase
+END:VEVENT
+
+BEGIN:VEVENT
+UID:astro-2026-0714-newmoon@astronomy-calendar
+DTSTART;VALUE=DATE:20260714
+DTEND;VALUE=DATE:20260715
+SUMMARY:🌑 New Moon
+DESCRIPTION:The Moon is not visible. Best time for deep-sky observation. Peak: 09:45 UTC.
+CATEGORIES:Moon Phase
+END:VEVENT
+
+BEGIN:VEVENT
+UID:astro-2026-0728-fullmoon@astronomy-calendar
+DTSTART;VALUE=DATE:20260728
+DTEND;VALUE=DATE:20260729
+SUMMARY:🌕 Full Buck Moon
+DESCRIPTION:July's full moon is named for the time when male deer begin to regrow their antlers. Also known as the Thunder Moon and Hay Moon.
+CATEGORIES:Moon Phase
+END:VEVENT
+
+BEGIN:VEVENT
+UID:astro-2026-0728-delta-aquarids@astronomy-calendar
+DTSTART;VALUE=DATE:20260728
+DTEND;VALUE=DATE:20260730
+SUMMARY:☄️ Delta Aquarids Meteor Shower Peak
+DESCRIPTION:An average shower producing up to 20 meteors per hour at peak. Best seen from the Southern Hemisphere but visible from Northern latitudes. Peaks July 28-29. Meteors radiate from Aquarius.
+CATEGORIES:Meteor Shower
+END:VEVENT
+
+BEGIN:VEVENT
+UID:astro-2026-0812-total-solar-eclipse@astronomy-calendar
+DTSTART;VALUE=DATE:20260812
+DTEND;VALUE=DATE:20260813
+SUMMARY:🌑 TOTAL SOLAR ECLIPSE ⭐
+DESCRIPTION:A major event — the total solar eclipse of August 12, 2026. The path of totality crosses the Arctic, Greenland, Iceland, and ends in Spain. Partial eclipse visible from Alaska, Canada, western Africa, and the northern United States. Mark this one — total solar eclipses are among the rarest and most spectacular sky events. Use proper solar eclipse glasses. See NASA maps for details.
+CATEGORIES:Eclipse
+END:VEVENT
+
+BEGIN:VEVENT
+UID:astro-2026-0812-perseids@astronomy-calendar
+DTSTART;VALUE=DATE:20260812
+DTEND;VALUE=DATE:20260814
+SUMMARY:☄️ Perseids Meteor Shower Peak 🌟
+DESCRIPTION:One of the best meteor showers of the year — up to 60 meteors per hour at peak, featuring many bright and colorful meteors. Produced by Comet Swift-Tuttle (discovered 1862). Peaks the night of Aug 12 into morning of Aug 13. NOTE: The total solar eclipse also falls on Aug 12 — a historic double event. Best viewing after midnight from a dark location. Meteors radiate from Perseus.
+CATEGORIES:Meteor Shower
+END:VEVENT
+
+BEGIN:VEVENT
+UID:astro-2026-0826-newmoon@astronomy-calendar
+DTSTART;VALUE=DATE:20260826
+DTEND;VALUE=DATE:20260827
+SUMMARY:🌑 New Moon
+DESCRIPTION:The Moon is not visible. Ideal conditions for observing faint deep-sky objects.
+CATEGORIES:Moon Phase
+END:VEVENT
+
+BEGIN:VEVENT
+UID:astro-2026-0910-fullmoon@astronomy-calendar
+DTSTART;VALUE=DATE:20260910
+DTEND;VALUE=DATE:20260911
+SUMMARY:🌕 Full Harvest Moon
+DESCRIPTION:September's full moon near the autumnal equinox is known as the Harvest Moon — it rises near sunset for several nights in a row, historically giving farmers extra light to bring in the harvest.
+CATEGORIES:Moon Phase
+END:VEVENT
+
+BEGIN:VEVENT
+UID:astro-2026-0922-equinox@astronomy-calendar
+DTSTART;VALUE=DATE:20260922
+DTEND;VALUE=DATE:20260923
+SUMMARY:🍂 Autumn Equinox (First Day of Fall)
+DESCRIPTION:The September equinox marks the first day of autumn in the Northern Hemisphere. Day and night are nearly equal length worldwide. The Sun crosses the celestial equator moving southward.
+CATEGORIES:Seasonal Event
+END:VEVENT
+
+BEGIN:VEVENT
+UID:astro-2026-0924-newmoon@astronomy-calendar
+DTSTART;VALUE=DATE:20260924
+DTEND;VALUE=DATE:20260925
+SUMMARY:🌑 New Moon
+DESCRIPTION:The Moon is not visible. Best time for deep-sky observation.
+CATEGORIES:Moon Phase
+END:VEVENT
+
+BEGIN:VEVENT
+UID:astro-2026-1008-draconids@astronomy-calendar
+DTSTART;VALUE=DATE:20261008
+DTEND;VALUE=DATE:20261010
+SUMMARY:☄️ Draconids Meteor Shower Peak
+DESCRIPTION:The Draconids (also called Giacobinids) are a minor shower but occasionally burst into significant activity. Produced by Comet 21P/Giacobini-Zinner. Unlike most showers, best viewed in the early evening rather than after midnight. Radiates from Draco.
+CATEGORIES:Meteor Shower
+END:VEVENT
+
+BEGIN:VEVENT
+UID:astro-2026-1009-fullmoon@astronomy-calendar
+DTSTART;VALUE=DATE:20261009
+DTEND;VALUE=DATE:20261010
+SUMMARY:🌕 Full Hunter's Moon
+DESCRIPTION:October's full moon — the Hunter's Moon — is the traditional time to hunt by moonlight before winter. Like the Harvest Moon, it rises near sunset for several nights.
+CATEGORIES:Moon Phase
+END:VEVENT
+
+BEGIN:VEVENT
+UID:astro-2026-1021-orionids@astronomy-calendar
+DTSTART;VALUE=DATE:20261021
+DTEND;VALUE=DATE:20261023
+SUMMARY:☄️ Orionids Meteor Shower Peak
+DESCRIPTION:The Orionids produce up to 20 meteors per hour at peak. Like the Eta Aquarids, they're produced by debris from Halley's Comet. Peaks Oct 21-22. Best viewing after midnight from a dark location. Meteors radiate from Orion.
+CATEGORIES:Meteor Shower
+END:VEVENT
+
+BEGIN:VEVENT
+UID:astro-2026-1024-newmoon@astronomy-calendar
+DTSTART;VALUE=DATE:20261024
+DTEND;VALUE=DATE:20261025
+SUMMARY:🌑 New Moon
+DESCRIPTION:The Moon is not visible. Best time for deep-sky observation.
+CATEGORIES:Moon Phase
+END:VEVENT
+
+BEGIN:VEVENT
+UID:astro-2026-1107-fullmoon@astronomy-calendar
+DTSTART;VALUE=DATE:20261107
+DTEND;VALUE=DATE:20261108
+SUMMARY:🌕 Full Beaver Moon
+DESCRIPTION:November's full moon was the time to set beaver traps before swamps and rivers froze. Also called the Frosty Moon and Dark Moon.
+CATEGORIES:Moon Phase
+END:VEVENT
+
+BEGIN:VEVENT
+UID:astro-2026-1117-leonids@astronomy-calendar
+DTSTART;VALUE=DATE:20261117
+DTEND;VALUE=DATE:20261119
+SUMMARY:☄️ Leonids Meteor Shower Peak
+DESCRIPTION:The Leonids produce around 15 meteors per hour at peak and are known for occasionally producing dramatic meteor storms. Generated by Comet 55P/Tempel-Tuttle. Peaks the night of Nov 17 into morning of Nov 18. Meteors radiate from Leo.
+CATEGORIES:Meteor Shower
+END:VEVENT
+
+BEGIN:VEVENT
+UID:astro-2026-1123-newmoon@astronomy-calendar
+DTSTART;VALUE=DATE:20261123
+DTEND;VALUE=DATE:20261124
+SUMMARY:🌑 New Moon
+DESCRIPTION:The Moon is not visible. Best time for deep-sky observation.
+CATEGORIES:Moon Phase
+END:VEVENT
+
+BEGIN:VEVENT
+UID:astro-2026-1124-fullmoon-supermoon@astronomy-calendar
+DTSTART;VALUE=DATE:20261124
+DTEND;VALUE=DATE:20261125
+SUMMARY:🌕 Full Beaver Moon (Supermoon)
+DESCRIPTION:The second of three supermoons in 2026. The Moon is near its closest approach to Earth and may appear slightly larger and brighter than usual. Peak: 14:55 UTC.
+CATEGORIES:Moon Phase
+END:VEVENT
+
+BEGIN:VEVENT
+UID:astro-2026-1125-uranus-opposition@astronomy-calendar
+DTSTART;VALUE=DATE:20261125
+DTEND;VALUE=DATE:20261126
+SUMMARY:🔵 Uranus at Opposition
+DESCRIPTION:Uranus reaches its closest approach to Earth and is fully illuminated by the Sun — the best time to observe it. Visible all night. Even at peak brightness, it appears as only a tiny blue-green dot except in powerful telescopes. Binoculars can help locate it.
+CATEGORIES:Planet Event
+END:VEVENT
+
+BEGIN:VEVENT
+UID:astro-2026-1207-fullmoon@astronomy-calendar
+DTSTART;VALUE=DATE:20261207
+DTEND;VALUE=DATE:20261208
+SUMMARY:🌕 Full Cold Moon (Supermoon)
+DESCRIPTION:December's full moon — the last of three supermoons in 2026. Known as the Cold Moon for the cold winter air settling in and the long, dark nights. Also called the Long Nights Moon and Moon Before Yule. Peak: 01:30 UTC.
+CATEGORIES:Moon Phase
+END:VEVENT
+
+BEGIN:VEVENT
+UID:astro-2026-1213-geminids@astronomy-calendar
+DTSTART;VALUE=DATE:20261213
+DTEND;VALUE=DATE:20261215
+SUMMARY:☄️ Geminids Meteor Shower Peak 🌟
+DESCRIPTION:The Geminids are arguably the best meteor shower of the year — up to 120 multicolored meteors per hour at peak! Unlike most showers, they originate from an asteroid (3200 Phaethon) rather than a comet. Peaks the night of Dec 13 into morning of Dec 14. Visible even in the early evening. Best viewed from a dark location after midnight. Meteors radiate from Gemini.
+CATEGORIES:Meteor Shower
+END:VEVENT
+
+BEGIN:VEVENT
+UID:astro-2026-1221-solstice@astronomy-calendar
+DTSTART;VALUE=DATE:20261221
+DTEND;VALUE=DATE:20261222
+SUMMARY:❄️ Winter Solstice (Shortest Day)
+DESCRIPTION:The December solstice — the shortest day and longest night of the year in the Northern Hemisphere. The North Pole is tilted maximally away from the Sun. The official first day of winter. After today, days gradually grow longer again.
+CATEGORIES:Seasonal Event
+END:VEVENT
+
+BEGIN:VEVENT
+UID:astro-2026-1222-newmoon@astronomy-calendar
+DTSTART;VALUE=DATE:20261222
+DTEND;VALUE=DATE:20261223
+SUMMARY:🌑 New Moon
+DESCRIPTION:The Moon is not visible. Best time of the month to observe faint objects. Peak: 22:30 UTC.
+CATEGORIES:Moon Phase
+END:VEVENT
+
+BEGIN:VEVENT
+UID:astro-2026-1222-ursids@astronomy-calendar
+DTSTART;VALUE=DATE:20261222
+DTEND;VALUE=DATE:20261224
+SUMMARY:☄️ Ursids Meteor Shower Peak
+DESCRIPTION:A minor shower producing up to 10 meteors per hour. Produced by Comet 8P/Tuttle. Peaks the night of Dec 22. The new moon provides ideal dark skies. Meteors radiate from Ursa Minor (near the North Star).
+CATEGORIES:Meteor Shower
+END:VEVENT
+
+END:VCALENDAR
