@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🔭 2026 Astronomy & Space Calendar</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: #050814;
+      color: #e2e8f0;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Starfield */
+    .stars {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .star {
+      position: absolute;
+      background: white;
+      border-radius: 50%;
+      animation: twinkle var(--d, 3s) ease-in-out infinite;
+      animation-delay: var(--delay, 0s);
+      opacity: var(--o, 0.6);
+    }
+    @keyframes twinkle {
+      0%, 100% { opacity: var(--o, 0.6); }
+      50% { opacity: 0.1; }
+    }
+
+    /* Layout */
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 0 20px 80px;
+    }
+
+    /* Hero */
+    header {
+      text-align: center;
+      padding: 80px 20px 60px;
+      position: relative;
+      z-index: 1;
+    }
+    .header-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: #818cf8;
+      background: rgba(99,102,241,0.1);
+      border: 1px solid rgba(99,102,241,0.25);
+      padding: 5px 14px;
+      border-radius: 100px;
+      margin-bottom: 20px;
+    }
+    header h1 {
+      font-size: clamp(2.2rem, 6vw, 3.8rem);
+      font-weight: 900;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, #ffffff 0%, #a5b4fc 60%, #818cf8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 18px;
+    }
+    header p {
+      color: rgba(255,255,255,0.5);
+      font-size: 1.05rem;
+      max-width: 520px;
+      margin: 0 auto 40px;
+      line-height: 1.6;
+    }
+
+    /* Subscribe buttons */
+    .subscribe-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+      margin-bottom: 16px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 24px;
+      border-radius: 100px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 0.15s, box-shadow 0.15s, background 0.15s;
+      white-space: nowrap;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-apple {
+      background: #6366f1;
+      color: #fff;
+      box-shadow: 0 4px 24px rgba(99,102,241,0.4);
+    }
+    .btn-apple:hover {
+      background: #818cf8;
+      box-shadow: 0 8px 32px rgba(99,102,241,0.55);
+    }
+    .btn-google {
+      background: rgba(255,255,255,0.06);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+    .btn-google:hover { background: rgba(255,255,255,0.1); }
+    .btn-ics {
+      background: rgba(255,255,255,0.04);
+      color: rgba(255,255,255,0.6);
+      border: 1px solid rgba(255,255,255,0.08);
+      font-size: 0.8rem;
+    }
+    .btn-ics:hover { background: rgba(255,255,255,0.08); color: #fff; }
+    .subscribe-note {
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.3);
+    }
+
+    /* Stats bar */
+    .stats {
+      display: flex;
+      gap: 0;
+      justify-content: center;
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 16px;
+      overflow: hidden;
+      margin: 0 0 56px;
+      background: rgba(255,255,255,0.02);
+    }
+    .stat {
+      flex: 1;
+      text-align: center;
+      padding: 18px 10px;
+      border-right: 1px solid rgba(255,255,255,0.07);
+    }
+    .stat:last-child { border-right: none; }
+    .stat-num {
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: #a5b4fc;
+      display: block;
+    }
+    .stat-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: rgba(255,255,255,0.35);
+      margin-top: 3px;
+    }
+
+    /* Legend */
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+      justify-content: center;
+      margin-bottom: 48px;
+    }
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.45);
+    }
+    .legend-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    /* Month sections */
+    .month-section { margin-bottom: 36px; }
+    .month-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .month-name {
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.3);
+    }
+    .month-line {
+      flex: 1;
+      height: 1px;
+      background: rgba(255,255,255,0.06);
+    }
+
+    /* Event cards */
+    .events { display: flex; flex-direction: column; gap: 8px; }
+    .event-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 14px 18px;
+      border-radius: 14px;
+      border: 1px solid transparent;
+      background: rgba(255,255,255,0.03);
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s, transform 0.15s;
+      text-align: left;
+      width: 100%;
+      font-family: inherit;
+      color: inherit;
+    }
+    .event-card:hover {
+      background: rgba(255,255,255,0.06);
+      border-color: rgba(255,255,255,0.1);
+      transform: translateX(3px);
+    }
+    .event-card.highlight {
+      background: rgba(99,102,241,0.08);
+      border-color: rgba(99,102,241,0.25);
+    }
+    .event-card.highlight:hover {
+      background: rgba(99,102,241,0.14);
+      border-color: rgba(99,102,241,0.4);
+    }
+
+    /* Category dot */
+    .cat-dot {
+      width: 9px; height: 9px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      margin-top: 6px;
+    }
+
+    .event-main { flex: 1; min-width: 0; }
+    .event-top {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .event-date {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: rgba(255,255,255,0.3);
+      flex-shrink: 0;
+      letter-spacing: 0.05em;
+    }
+    .event-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #f1f5f9;
+      line-height: 1.3;
+    }
+    .event-title .star-badge {
+      display: inline-block;
+      font-size: 0.65rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #fbbf24;
+      background: rgba(251,191,36,0.12);
+      border: 1px solid rgba(251,191,36,0.25);
+      padding: 2px 7px;
+      border-radius: 100px;
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+    .event-desc {
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.38);
+      line-height: 1.5;
+      margin-top: 5px;
+      display: none;
+    }
+    .event-desc.open { display: block; }
+    .expand-icon {
+      font-size: 0.7rem;
+      color: rgba(255,255,255,0.2);
+      flex-shrink: 0;
+      margin-top: 4px;
+      transition: transform 0.2s;
+    }
+    .event-card.open .expand-icon { transform: rotate(180deg); }
+
+    /* Category colors */
+    .cat-moon    { background: #94a3b8; }
+    .cat-eclipse { background: #f87171; }
+    .cat-meteor  { background: #fb923c; }
+    .cat-planet  { background: #34d399; }
+    .cat-season  { background: #60a5fa; }
+
+    /* Footer */
+    footer {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 32px 20px;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.2);
+    }
+    footer a { color: rgba(165,180,252,0.6); text-decoration: none; }
+    footer a:hover { color: #a5b4fc; }
+
+    @media (max-width: 600px) {
+      .stats { flex-wrap: wrap; }
+      .stat { min-width: 33%; border-right: none; border-bottom: 1px solid rgba(255,255,255,0.07); }
+      .stat:last-child { border-bottom: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Starfield -->
+<div class="stars" id="stars"></div>
+
+<header>
+  <div class="header-badge">Free Subscribable Calendar</div>
+  <h1>2026 Astronomy<br>&amp; Space Calendar</h1>
+  <p>Every eclipse, meteor shower, moon phase, and planet opposition of 2026 — delivered straight to your calendar app.</p>
+
+  <div class="subscribe-btns">
+    <a href="webcal://raw.githubusercontent.com/jhelmer101/astronomy-calendar/refs/heads/main/astronomy-calendar-2026.ics" class="btn btn-apple">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+      Subscribe — iPhone / Mac
+    </a>
+    <a href="https://calendar.google.com/calendar/r/settings/addbyurl?url=https%3A%2F%2Fraw.githubusercontent.com%2Fjhelmer101%2Fastronomy-calendar%2Frefs%2Fheads%2Fmain%2Fastronomy-calendar-2026.ics" target="_blank" rel="noopener noreferrer" class="btn btn-google">
+      <svg width="16" height="16" viewBox="0 0 24 24"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+      Subscribe — Google Calendar
+    </a>
+  </div>
+  <div class="subscribe-btns">
+    <a href="https://raw.githubusercontent.com/jhelmer101/astronomy-calendar/refs/heads/main/astronomy-calendar-2026.ics" target="_blank" rel="noopener noreferrer" class="btn btn-ics">
+      ↓ Download .ics file
+    </a>
+  </div>
+  <p class="subscribe-note">Free — no sign-up required. Works with Apple Calendar, Google Calendar, Outlook, and any app that supports .ics.</p>
+</header>
+
+<div class="container">
+
+  <!-- Stats -->
+  <div class="stats">
+    <div class="stat"><span class="stat-num">3</span><span class="stat-label">Eclipses</span></div>
+    <div class="stat"><span class="stat-num">9</span><span class="stat-label">Meteor Showers</span></div>
+    <div class="stat"><span class="stat-num">14</span><span class="stat-label">Moon Phases</span></div>
+    <div class="stat"><span class="stat-num">3</span><span class="stat-label">Supermoons</span></div>
+    <div class="stat"><span class="stat-num">4</span><span class="stat-label">Seasons</span></div>
+  </div>
+
+  <!-- Legend -->
+  <div class="legend">
+    <div class="legend-item"><div class="legend-dot cat-moon"></div> Moon Phase</div>
+    <div class="legend-item"><div class="legend-dot cat-eclipse"></div> Eclipse</div>
+    <div class="legend-item"><div class="legend-dot cat-meteor"></div> Meteor Shower</div>
+    <div class="legend-item"><div class="legend-dot cat-planet"></div> Planet Event</div>
+    <div class="legend-item"><div class="legend-dot cat-season"></div> Season</div>
+  </div>
+
+  <!-- Events -->
+
+  <div class="month-section">
+    <div class="month-header"><span class="month-name">January</span><div class="month-line"></div></div>
+    <div class="events">
+      <button class="event-card" onclick="toggle(this)">
+        <div class="cat-dot cat-moon"></div>
+        <div class="event-main">
+          <div class="event-top"><span class="event-date">Jan 3</span><span class="event-title">🌕 Full Wolf Moon <em style="font-style:normal;font-size:.8em;color:#a5b4fc">(Supermoon)</em></span></div>
+          <div class="event-desc">The first full moon of 2026 — and the first of three supermoons this year. Known as the Wolf Moon by early Native American tribes. The Moon will be near its closest approach to Earth and may appear slightly larger and brighter than usual. Peak: 10:04 UTC.</div>
+        </div>
+        <span class="expand-icon">▼</span>
+      </button>
+      <button class="event-card" onclick="toggle(this)">
+        <div class="cat-dot cat-meteor"></div>
+        <div class="event-main">
+          <div class="event-top"><span class="event-date">Jan 3–4</span><span class="event-title">☄️ Quadrantids Meteor Shower</span></div>
+          <div class="event-desc">One of the better annual meteor showers, capable of up to 40 meteors per hour at its peak. Produced by dust from extinct comet 2003 EH1. Note: the full moon this year will wash out fainter meteors — best viewing after midnight from a dark location. Meteors radiate from Boötes.</div>
+        </div>
+        <span class="expand-icon">▼</span>
+      </button>
+      <button class="event-card" onclick="toggle(this)">
+        <div class="cat-dot cat-planet"></div>
+        <div class="event-main">
+          <div class="event-top"><span class="event-date">Jan 10</span><span class="event-title">🪐 Jupiter at Opposition</span></div>
+          <div class="event-desc">Jupiter reaches its closest approach to Earth and is fully illuminated by the Sun. Brightest and best viewing of the year — visible all night. A medium telescope will reveal cloud bands; binoculars can show the four Galilean moons as bright dots flanking the planet.</div>
+        </div>
+        <span class="expand-icon">▼</span>
+      </button>
+      <button class="event-card" onclick="toggle(this)">
+        <div class="cat-dot cat-moon"></div>
+        <div class="event-main">
+          <div class="event-top"><span class="event-date">Jan 18</span><span class="event-title">🌑 New Moon</span></div>
+          <div class="event-desc">The Moon is positioned between Earth and the Sun and is not visible. The best time of the month to observe faint objects like galaxies and star clusters. Peak: 19:53 UTC.</div>
+        </div>
+        <span class="expand-icon">▼</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="month-section">
+    <div class="month-header"><span class="month-name">February</span><div class="month-line"></div></div>
+    <div class="events">
+      <button class="event-card" onclick="toggle(this)">
+        <div class="cat-dot cat-moon"></div>
+        <div class="event-main">
+          <div class="event-top"><span class="event-date">Feb 1</span><span class="event-title">🌕 Full Snow Moon</span></div>
+          <div class="event-desc">February's full moon is known as the Snow Moon — named for the heavy snowfalls typical of this time of year. Also called the Hunger Moon. Peak: 20:11 UTC.</div>
+        </div>
+        <span class="expand-icon">▼</span>
+      </button>
+      <button class="event-card highlight" onclick="toggle(this)">
+        <div class="cat-dot cat-eclipse"></div>
+        <div class="event-main">
+          <div class="event-top"><span class="event-date">Feb 17</span><span class="event-title">🌒 Annular Solar Eclipse</span></div>
+          <div class="event-desc">An annular solar eclipse occurs when the Moon is too far from Earth to fully cover the Sun, creating a dramatic "ring of fire" effect. Visible from Antarctica and the southern Indian Ocean. Not visible from North America.</div>
+        </div>
+        <span class="expand-icon">▼</span>
+      </button>
+      <button class="event-card" onclick="toggle(this)">
+        <div class="cat-dot cat-planet"></div>
+        <div class="event-main">
+          <div class="event-top"><span class="event-date">Feb 19</span><span class="event-title">☿ Mercury at Greatest Eastern Elongation</span></div>
+          <div class="event-desc">Mercury reaches its greatest eastern elongation of 18.1° from the Sun — the best evening viewing opportunity of the year. Look for it low in the western sky just after sunset.</div>
+        </div>
+        <span class="expand-icon">▼</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="month-section">
+    <div class="month-header"><span class="month-name">March</span><div class="month-line"></div></div>
+    <div class="events">
+      <button class="event-card highlight" onclick="toggle(this)">
+        <div class="cat-dot cat-eclipse"></div>
+        <div class="event-main">
+          <div class="event-top"><span class="event-date">Mar 3</span><span class="event-title">🩸 Total Lunar Eclipse — Blood Moon <span class="star-badge">Don't Miss</span></span></div>
+          <div class="event-desc">A total lunar eclipse — the Moon passes fully through Earth's shadow and takes on a deep red or copper "blood moon" color. Visible across eastern Asia, Australia, the Pacific Ocean, and much of North America. Set your alarm: this is one of the most stunning sky events of 2026.</div>
+        </div>
+        <span class="expand-icon">▼</span>
+      </button>
+      <button class="event-card" onclick="toggle(this)">
+        <div class="cat-dot cat-moon"></div>
+        <div class="event-main">
+          <div class="event-top"><span class="event-date">Mar 3</span><span class="event-title">🌕 Full Worm Moon</span></div>
+          <div class="event-desc">March's full moon — also called the Crow Moon, Crust Moon, or Sap Moon — signals the start of thawing ground and returning earthworms. Peak: 11:39 UTC.</div>
+        </div>
+        <span class="expand-icon">▼</span>
+      </button>
+      <button class="event-card" onclick="toggle(this)">
+        <div class="cat-dot cat-moon"></div>
+        <div class="event-main">
+          <div class="event-top"><span class="event-date">Mar 19</span><span class="event-title">🌑 New Moon</span></div>
+          <div class="event-desc">The Moon is not visible. Best conditions for deep-sky viewing. Peak: 01:26 UTC.</div>
+        </div>
+        <span class="expand-icon">▼</span>
+      </button>
+      <button class="event-card" onclick="toggle(this)">
+        <div class="cat-dot cat-season"></div>
+        <div class="event-main">
+          <div class="event-top"><span class="event-date">Mar 20</span><span class="event-title">🌸 Spring Equinox</span></div>
+          <div class="event-desc">The March equinox occurs at 14:45 UTC. The Sun shines directly over the equator and day and night are nearly equal length worldwide. First day of spring in the Northern Hemisphere.</div>
+        </div>
+        <span class="expand-icon">▼</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="month-section">
+    <div class="month-header"><span class="month-name">April</span><div class="month-line"></div></div>
+    <div class="events">
+      <button class="event-card" onclick="toggle(this)">
+        <div class="cat-dot cat-moon"></div>
+        <div class="event-main">
+          <div class="event-top"><span class="event-date">Apr 2</span><span class="event-title">🌕 Full Pink Moon</span></div>
+          <div class="event-desc">April's full moon is named for the wild ground phlox — one of the first spring flowers. Also known as the Sprouting Grass Moon, Growing Moon, and Egg Moon. Peak: 02:13 UTC.</div>
+        </div>
+        <span class="expand-icon">▼</span>
+      </button>
+      <button class="event-card" onclick="toggle(this)">
+        <div class="cat-dot cat-planet"></div>
+        <div class="event-main">
+          <div class="event-top"><span class="event-date">Apr 3</span><span class="event-title">☿ Mercury at Greatest Western Elongation</span></div>
+          <div class="event-desc">Mercury is at its greatest western elongation of 27.8° from the Sun — the best morning viewing opportunity. Look for it low in the eastern sky just before sunrise.</div>
+        </div>
+        <span class="expand-icon">▼</span>
+      </button>
+      <button class="event-card" onclick="toggle(this)">
+        <div class="cat-dot cat-moon"></div>
+        <div class="event-main">
+          <div class="event-top"><span class="event-date">Apr 17</span><span class="event-title">🌑 New Moon</span></div>
+          <div class="event-desc">The Moon is not visible. Best time of month for deep-sky observation. Peak: 11:54 UTC.</div>
+        </div>
+        <span class="expand-icon">▼</span>
+      </button>
+      <button class="event-card" onclick="toggle(this)">
+        <div class="cat-dot cat-meteor"></div>
+        <div class="event-main">
+          <div class="event-top"><span class="event-date">Apr 22–23</span><span class="event-title">☄️ Lyrids Meteor Shower</span></div>
+          <div class="event-desc">The Lyrids produce around 20 meteors per hour at peak. Caused by debris from comet C/1861 G1 Thatcher. The first-quarter moon will set shortly after midnight, leaving dark skies for good viewing. Meteors radiate from Lyra.</div>
+        </div>
+        <span class="expand-icon">▼</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="month-section">
+    <div class="month-header"><span class="month-name">May</span><div class="month-line"></div></div>
+    <div class="events">
+      <button class="event-card" onclick="toggle(this)">
+        <div class="cat-dot cat-moon"></div>
+        <div class="event-main">
+          <div class="event-top"><span class="event-date">May 1</span><span class="event-title">🌕 Full Flower Moon</span></div>
+          <div class="event-desc">May's full moon marks the time of spring flowers and is also known as the Corn Planting Moon and Milk Moon. Peak: 17:24 UTC.</div>
+        </div>
+        <span class="expand-icon">▼</span>
+      </button>
+      <button class="event-card" onclick="toggle(this)">
+        <div class="cat-dot cat-meteor"></div>
+        <div class="event-main">
+          <div class="event-top"><span class="event-date">May 6–7</span><span class="event-title">☄️ Eta Aquarids Meteor Shower</span></div>
+          <div class="event-desc">One of the better showers of the year — up to 60 meteors per hour at peak, produced by Halley's Comet debris. Northern Hemisphere viewers typically see ~30/hr. The waning gibbous moon will interfere somewhat; best viewing after midnight. Meteors radiate from Aquarius.</div>
+        </div>
+        <span class="expand-icon">▼</span>
+      </button>
+      <button class="event-card" onclick="toggle(this)">
+        <div class="cat-dot cat-moon"></div>
+        <div class="event-main">
+          <div class="event-top"><span class="event-date">May 16</span><span class="event-title">🌑 New Moon</span></div>
+          <div class="event-desc">The Moon is not visible. Peak: 20:03 UTC.</div>
+        </div>
+        <span class="expand-icon">▼</span>
+      </button>
+      <button class="event-card" onclick="toggle(this)">
+        <div class="cat-dot cat-moon"></div>
+        <div class="event-main">
+          <div class="event-top"><span class="event-date">May 31</span><span class="event-title">🌕 Blue Moon</span></div>
+          <div class="event-desc">May's second full moon, making it a "Blue Moon" — a rare calendar event that occurs roughly once every 2–3 years, giving rise to the phrase "once in a blue moon." Peak: 08:46 UTC.</div>
+        </div>
+        <span class="expand-icon">▼</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="month-section">
+    <div class="month-header"><span class="month-name">June</span><div class="month-line"></div></div>
+    <div class="events">
+      <button class="event-card" onclick="toggle(this)">
+        <div class="cat-dot cat-moon"></div>
+        <div class="event-main">
+          <div class="event-top"><span class="event-date">Jun 15</span><span class="event-title">🌑 New Moon</span></div>
+          <div class="event-desc">The Moon is not visible. Best conditions for deep-sky viewing. Peak: 02:56 UTC.</div>
+        </div>
+        <span class="expand-icon">▼</span>
+      </button>
+      <button class="event-card" onclick="toggle(this)">
+        <div class="cat-dot cat-planet"></div>
+        <div class="event-main">
+          <div class="event-top"><span class="event-date">Jun 15</span><span class="event-title">☿ Mercury at Greatest Eastern Elongation</span></div>
+          <div class="event-desc">Mercury at greatest eastern elongation of 24.5° from the Sun. Look for it low in the western sky just after sunset — one of the better evening appearances of Mercury for 2026.</div>
+        </div>
+        <span class="expand-icon">▼</span>
+      </button>
+      <button class="event-card" onclick="toggle(this)">
+        <div class="cat-dot cat-season"></div>
+        <div class="event-main">
+          <div class="event-top"><span class="event-date">Jun 21</span><span class="event-title">☀️ Summer Solstice — Longest Day</span></div>
+          <div class="event-desc">The June solstice occurs at 08:25 UTC. The North Pole is tilted maximally toward the Sun. The longest day and shortest night of the year in the Northern Hemisphere — the official first day of summer.</div>
+        </div>
+        <span class="expand-icon">▼</span>
+      </button>
+      <button class="event-card" onclick="toggle(this)">
+        <div class="cat-dot cat-moon"></div>
+        <div class="event-main">
+          <div class="event-top"><span class="event-date">Jun 29</span><span class="event-title">🌕 Full Strawberry Moon</span></div>
+          <div class="event-desc">June's full moon signals the peak of the strawberry harvest season for many Native American tribes. Also known as the Rose Moon and Honey Moon. Peak: 23:58 UTC.</div>
+        </div>
+        <span class="expand-icon">▼</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="month-section">
+    <div class="month-header"><span class="month-name">July</span><div class="month-line"></div></div>
+    <div class="events">
+      <button class="event-card" onclick="toggle(this)">
+        <div class="cat-dot cat-moon"></div>
+        <div class="event-main">
+          <div class="event-top"><span class="event-date">Jul 14</span><span class="event-title">🌑 New Moon</span></div>
+          <div class="event-desc">The Moon is not visible. Best time for deep-sky observation. Peak: 09:45 UTC.</div>
+        </div>
+        <span class="expand-icon">▼</span>
+      </button>
+      <button class="event-card" onclick="toggle(this)">
+        <div class="cat-dot cat-moon"></div>
+        <div class="event-main">
+          <div class="event-top"><span class="event-date">Jul 28</span><span class="event-title">🌕 Full Buck Moon</span></div>
+          <div class="event-desc">July's full moon is named for the time when male deer begin to regrow their antlers. Also known as the Thunder Moon and Hay Moon.</div>
+        </div>
+        <span class="expand-icon">▼</span>
+      </button>
+      <button class="event-card" onclick="toggle(this)">
+        <div class="cat-dot cat-meteor"></div>
+        <div class="event-main">
+          <div class="event-top"><span class="event-date">Jul 28–29</span><span class="event-title">☄️ Delta Aquarids Meteor Shower</span></div>
+          <div class="event-desc">An average shower producing up to 20 meteors per hour at peak. Best seen from the Southern Hemisphere but visible from Northern latitudes. Meteors radiate from Aquarius.</div>
+        </div>
+        <span class="expand-icon">▼</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="month-section">
+    <div class="month-header"><span class="month-name">August</span><div class="month-line"></div></div>
+    <div class="events">
+      <button class="event-card highlight" onclick="toggle(this)">
+        <div class="cat-dot cat-eclipse"></div>
+        <div class="event-main">
+          <div class="event-top"><span class="event-date">Aug 12</span><span class="event-title">🌑 TOTAL SOLAR ECLIPSE <span class="star-badge">⭐ Major Event</span></span></div>
+          <div class="event-desc">A major event — the total solar eclipse of August 12, 2026. The path of totality crosses the Arctic, Greenland, Iceland, and ends in Spain. Partial eclipse visible from Alaska, Canada, western Africa, and the northern United States. Total solar eclipses are among the rarest and most spectacular sky events — use proper eclipse glasses.</div>
+        </div>
+        <span class="expand-icon">▼</span>
+      </button>
+      <button class="event-card highlight" onclick="toggle(this)">
+        <div class="cat-dot cat-meteor"></div>
+        <div class="event-main">
+          <div class="event-top"><span class="event-date">Aug 12–13</span><span class="event-title">☄️ Perseids Meteor Shower <span class="star-badge">Best of Year</span></span></div>
+          <div class="event-desc">One of the best meteor showers of the year — up to 60 meteors per hour at peak, featuring many bright and colorful meteors. Produced by Comet Swift-Tuttle. NOTE: The total solar eclipse also falls on Aug 12 — a historic double event. Best viewing after midnight from a dark location. Meteors radiate from Perseus.</div>
+        </div>
+        <span class="expand-icon">▼</span>
+      </button>
+      <button class="event-card" onclick="toggle(this)">
+        <div class="cat-dot cat-moon"></div>
+        <div class="event-main">
+          <div class="event-top"><span class="event-date">Aug 26</span><span class="event-title">🌑 New Moon</span></div>
+          <div class="event-desc">The Moon is not visible. Ideal conditions for observing faint deep-sky objects.</div>
+        </div>
+        <span class="expand-icon">▼</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="month-section">
+    <div class="month-header"><span class="month-name">September</span><div class="month-line"></div></div>
+    <div class="events">
+      <button class="event-card" onclick="toggle(this)">
+        <div class="cat-dot cat-moon"></div>
+        <div class="event-main">
+          <div class="event-top"><span class="event-date">Sep 10</span><span class="event-title">🌕 Full Harvest Moon</span></div>
+          <div class="event-desc">September's full moon near the autumnal equinox is known as the Harvest Moon — it rises near sunset for several nights in a row, historically giving farmers extra light to bring in the harvest.</div>
+        </div>
+        <span class="expand-icon">▼</span>
+      </button>
+      <button class="event-card" onclick="toggle(this)">
+        <div class="cat-dot cat-season"></div>
+        <div class="event-main">
+          <div class="event-top"><span class="event-date">Sep 22</span><span class="event-title">🍂 Autumn Equinox — First Day of Fall</span></div>
+          <div class="event-desc">The September equinox marks the first day of autumn in the Northern Hemisphere. Day and night are nearly equal length worldwide. The Sun crosses the celestial equator moving southward.</div>
+        </div>
+        <span class="expand-icon">▼</span>
+      </button>
+      <button class="event-card" onclick="toggle(this)">
+        <div class="cat-dot cat-moon"></div>
+        <div class="event-main">
+          <div class="event-top"><span class="event-date">Sep 24</span><span class="event-title">🌑 New Moon</span></div>
+          <div class="event-desc">The Moon is not visible. Best time for deep-sky observation.</div>
+        </div>
+        <span class="expand-icon">▼</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="month-section">
+    <div class="month-header"><span class="month-name">October</span><div class="month-line"></div></div>
+    <div class="events">
+      <button class="event-card" onclick="toggle(this)">
+        <div class="cat-dot cat-meteor"></div>
+        <div class="event-main">
+          <div class="event-top"><span class="event-date">Oct 8–9</span><span class="event-title">☄️ Draconids Meteor Shower</span></div>
+          <div class="event-desc">The Draconids are a minor shower but occasionally burst into significant activity. Produced by Comet 21P/Giacobini-Zinner. Unlike most showers, best viewed in the early evening rather than after midnight. Radiates from Draco.</div>
+        </div>
+        <span class="expand-icon">▼</span>
+      </button>
+      <button class="event-card" onclick="toggle(this)">
+        <div class="cat-dot cat-moon"></div>
+        <div class="event-main">
+          <div class="event-top"><span class="event-date">Oct 9</span><span class="event-title">🌕 Full Hunter's Moon</span></div>
+          <div class="event-desc">October's full moon — the Hunter's Moon — is the traditional time to hunt by moonlight before winter. Like the Harvest Moon, it rises near sunset for several nights.</div>
+        </div>
+        <span class="expand-icon">▼</span>
+      </button>
+      <button class="event-card" onclick="toggle(this)">
+        <div class="cat-dot cat-meteor"></div>
+        <div class="event-main">
+          <div class="event-top"><span class="event-date">Oct 21–22</span><span class="event-title">☄️ Orionids Meteor Shower</span></div>
+          <div class="event-desc">The Orionids produce up to 20 meteors per hour at peak. Like the Eta Aquarids, they're produced by debris from Halley's Comet. Best viewing after midnight from a dark location. Meteors radiate from Orion.</div>
+        </div>
+        <span class="expand-icon">▼</span>
+      </button>
+      <button class="event-card" onclick="toggle(this)">
+        <div class="cat-dot cat-moon"></div>
+        <div class="event-main">
+          <div class="event-top"><span class="event-date">Oct 24</span><span class="event-title">🌑 New Moon</span></div>
+          <div class="event-desc">The Moon is not visible. Best time for deep-sky observation.</div>
+        </div>
+        <span class="expand-icon">▼</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="month-section">
+    <div class="month-header"><span class="month-name">November</span><div class="month-line"></div></div>
+    <div class="events">
+      <button class="event-card" onclick="toggle(this)">
+        <div class="cat-dot cat-moon"></div>
+        <div class="event-main">
+          <div class="event-top"><span class="event-date">Nov 7</span><span class="event-title">🌕 Full Beaver Moon</span></div>
+          <div class="event-desc">November's full moon was the time to set beaver traps before swamps and rivers froze. Also called the Frosty Moon and Dark Moon.</div>
+        </div>
+        <span class="expand-icon">▼</span>
+      </button>
+      <button class="event-card" onclick="toggle(this)">
+        <div class="cat-dot cat-meteor"></div>
+        <div class="event-main">
+          <div class="event-top"><span class="event-date">Nov 17–18</span><span class="event-title">☄️ Leonids Meteor Shower</span></div>
+          <div class="event-desc">The Leonids produce around 15 meteors per hour and are known for occasionally producing dramatic meteor storms. Generated by Comet 55P/Tempel-Tuttle. Meteors radiate from Leo.</div>
+        </div>
+        <span class="expand-icon">▼</span>
+      </button>
+      <button class="event-card" onclick="toggle(this)">
+        <div class="cat-dot cat-moon"></div>
+        <div class="event-main">
+          <div class="event-top"><span class="event-date">Nov 24</span><span class="event-title">🌕 Full Beaver Moon <em style="font-style:normal;font-size:.8em;color:#a5b4fc">(Supermoon)</em></span></div>
+          <div class="event-desc">The second of three supermoons in 2026. The Moon is near its closest approach to Earth and may appear slightly larger and brighter than usual. Peak: 14:55 UTC.</div>
+        </div>
+        <span class="expand-icon">▼</span>
+      </button>
+      <button class="event-card" onclick="toggle(this)">
+        <div class="cat-dot cat-planet"></div>
+        <div class="event-main">
+          <div class="event-top"><span class="event-date">Nov 25</span><span class="event-title">🔵 Uranus at Opposition</span></div>
+          <div class="event-desc">Uranus reaches its closest approach to Earth — the best time to observe it. Visible all night. Even at peak brightness, it appears as only a tiny blue-green dot except in powerful telescopes. Binoculars can help locate it.</div>
+        </div>
+        <span class="expand-icon">▼</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="month-section">
+    <div class="month-header"><span class="month-name">December</span><div class="month-line"></div></div>
+    <div class="events">
+      <button class="event-card" onclick="toggle(this)">
+        <div class="cat-dot cat-moon"></div>
+        <div class="event-main">
+          <div class="event-top"><span class="event-date">Dec 7</span><span class="event-title">🌕 Full Cold Moon <em style="font-style:normal;font-size:.8em;color:#a5b4fc">(Supermoon)</em></span></div>
+          <div class="event-desc">December's full moon — the last of three supermoons in 2026. Known as the Cold Moon for the cold winter air settling in and the long, dark nights. Also called the Long Nights Moon and Moon Before Yule. Peak: 01:30 UTC.</div>
+        </div>
+        <span class="expand-icon">▼</span>
+      </button>
+      <button class="event-card highlight" onclick="toggle(this)">
+        <div class="cat-dot cat-meteor"></div>
+        <div class="event-main">
+          <div class="event-top"><span class="event-date">Dec 13–14</span><span class="event-title">☄️ Geminids Meteor Shower <span class="star-badge">Best of Year</span></span></div>
+          <div class="event-desc">The Geminids are arguably the best meteor shower of the year — up to 120 multicolored meteors per hour at peak! Unlike most showers, they originate from an asteroid (3200 Phaethon) rather than a comet. Visible even in the early evening. Best viewed from a dark location after midnight. Meteors radiate from Gemini.</div>
+        </div>
+        <span class="expand-icon">▼</span>
+      </button>
+      <button class="event-card" onclick="toggle(this)">
+        <div class="cat-dot cat-season"></div>
+        <div class="event-main">
+          <div class="event-top"><span class="event-date">Dec 21</span><span class="event-title">❄️ Winter Solstice — Shortest Day</span></div>
+          <div class="event-desc">The December solstice — the shortest day and longest night of the year in the Northern Hemisphere. The official first day of winter. After today, days gradually grow longer again.</div>
+        </div>
+        <span class="expand-icon">▼</span>
+      </button>
+      <button class="event-card" onclick="toggle(this)">
+        <div class="cat-dot cat-moon"></div>
+        <div class="event-main">
+          <div class="event-top"><span class="event-date">Dec 22</span><span class="event-title">🌑 New Moon</span></div>
+          <div class="event-desc">The Moon is not visible. Best time of the month to observe faint objects. Peak: 22:30 UTC.</div>
+        </div>
+        <span class="expand-icon">▼</span>
+      </button>
+      <button class="event-card" onclick="toggle(this)">
+        <div class="cat-dot cat-meteor"></div>
+        <div class="event-main">
+          <div class="event-top"><span class="event-date">Dec 22–23</span><span class="event-title">☄️ Ursids Meteor Shower</span></div>
+          <div class="event-desc">A minor shower producing up to 10 meteors per hour. Produced by Comet 8P/Tuttle. The new moon provides ideal dark skies. Meteors radiate from Ursa Minor (near the North Star).</div>
+        </div>
+        <span class="expand-icon">▼</span>
+      </button>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <p>Built by <a href="https://www.jayhelmer.com" target="_blank">Jay Helmer</a> &nbsp;·&nbsp; <a href="https://github.com/jhelmer101/astronomy-calendar" target="_blank">GitHub</a> &nbsp;·&nbsp; Inspired by the NYT Astronomy &amp; Space Calendar</p>
+</footer>
+
+<script>
+  // Starfield
+  const container = document.getElementById('stars');
+  for (let i = 0; i < 180; i++) {
+    const s = document.createElement('div');
+    s.className = 'star';
+    const size = Math.random() * 2 + 0.5;
+    s.style.cssText = `
+      width:${size}px; height:${size}px;
+      top:${Math.random()*100}%; left:${Math.random()*100}%;
+      --o:${(Math.random()*0.5+0.2).toFixed(2)};
+      --d:${(Math.random()*4+2).toFixed(1)}s;
+      --delay:-${(Math.random()*5).toFixed(1)}s;
+    `;
+    container.appendChild(s);
+  }
+
+  // Expand/collapse
+  function toggle(card) {
+    const desc = card.querySelector('.event-desc');
+    const isOpen = desc.classList.contains('open');
+    desc.classList.toggle('open', !isOpen);
+    card.classList.toggle('open', !isOpen);
+  }
+</script>
+</body>
+</html>
